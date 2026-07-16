@@ -1,0 +1,205 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.thejasonhowell.codex-control",
+  "Name": "Codex Control",
+  "Description": "A live Codex command center with agent status, approvals, skills, reviews, and reasoning controls.",
+  "Version": "0.2.4.0",
+  "Author": "Jason Howell",
+  "Category": "Codex Control",
+  "CategoryIcon": "imgs/category-icon",
+  "Icon": "imgs/plugin-icon",
+  "CodePath": "bin/plugin.js",
+  "Nodejs": {
+    "Version": "20"
+  },
+  "SDKVersion": 3,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "13"
+    }
+  ],
+  "Actions": [
+    {
+      "UUID": "com.thejasonhowell.codex-control.ask",
+      "Name": "Codex Agent",
+      "Tooltip": "Run or continue a persistent Codex agent with live status feedback.",
+      "Icon": "imgs/actions/ask",
+      "States": [
+        {
+          "Image": "imgs/keys/ask"
+        }
+      ],
+      "PropertyInspectorPath": "ui/codex-prompt.html",
+      "UserTitleEnabled": false,
+      "Controllers": [
+        "Keypad"
+      ]
+    },
+    {
+      "UUID": "com.thejasonhowell.codex-control.desktop-status",
+      "Name": "Desktop Task Status",
+      "Tooltip": "Show the active or most recently updated Codex desktop task status. Press to open Codex.",
+      "Icon": "imgs/actions/status",
+      "States": [
+        {
+          "Image": "imgs/keys/status"
+        }
+      ],
+      "UserTitleEnabled": false,
+      "Controllers": [
+        "Keypad"
+      ]
+    },
+    {
+      "UUID": "com.thejasonhowell.codex-control.review",
+      "Name": "Live Repository Review",
+      "Tooltip": "Review uncommitted changes with live Codex status feedback.",
+      "Icon": "imgs/actions/review",
+      "States": [
+        {
+          "Image": "imgs/keys/review"
+        }
+      ],
+      "PropertyInspectorPath": "ui/review-repository.html",
+      "UserTitleEnabled": false,
+      "Controllers": [
+        "Keypad"
+      ]
+    },
+    {
+      "UUID": "com.thejasonhowell.codex-control.skill",
+      "Name": "Launch Codex Skill",
+      "Tooltip": "Discover and launch a Codex skill for a selected workspace.",
+      "Icon": "imgs/actions/skill",
+      "States": [
+        {
+          "Image": "imgs/keys/skill"
+        }
+      ],
+      "PropertyInspectorPath": "ui/launch-skill.html",
+      "UserTitleEnabled": false,
+      "Controllers": [
+        "Keypad"
+      ]
+    },
+    {
+      "UUID": "com.thejasonhowell.codex-control.approve",
+      "Name": "Approve Codex",
+      "Tooltip": "Approve a waiting plugin agent, or approve the active request in the Codex desktop app.",
+      "Icon": "imgs/actions/approve",
+      "States": [
+        {
+          "Image": "imgs/keys/approve"
+        }
+      ],
+      "UserTitleEnabled": false,
+      "Controllers": [
+        "Keypad"
+      ]
+    },
+    {
+      "UUID": "com.thejasonhowell.codex-control.reject",
+      "Name": "Reject Codex",
+      "Tooltip": "Reject a waiting plugin agent request, or decline the active request in the Codex desktop app.",
+      "Icon": "imgs/actions/reject",
+      "States": [
+        {
+          "Image": "imgs/keys/reject"
+        }
+      ],
+      "UserTitleEnabled": false,
+      "Controllers": [
+        "Keypad"
+      ]
+    },
+    {
+      "UUID": "com.thejasonhowell.codex-control.stop",
+      "Name": "Stop Codex Agent",
+      "Tooltip": "Interrupt the focused or most recently active Codex turn.",
+      "Icon": "imgs/actions/stop",
+      "States": [
+        {
+          "Image": "imgs/keys/stop"
+        }
+      ],
+      "UserTitleEnabled": false,
+      "Controllers": [
+        "Keypad"
+      ]
+    },
+    {
+      "UUID": "com.thejasonhowell.codex-control.new-task",
+      "Name": "New Codex Task",
+      "Tooltip": "Clear a focused plugin agent thread, or open a new task in the Codex desktop app.",
+      "Icon": "imgs/actions/new-task",
+      "States": [
+        {
+          "Image": "imgs/keys/new-task"
+        }
+      ],
+      "UserTitleEnabled": false,
+      "Controllers": [
+        "Keypad"
+      ]
+    },
+    {
+      "UUID": "com.thejasonhowell.codex-control.clipboard",
+      "Name": "Send Clipboard to Codex",
+      "Tooltip": "Send clipboard text to the focused agent or answer a pending Codex input request.",
+      "Icon": "imgs/actions/clipboard",
+      "States": [
+        {
+          "Image": "imgs/keys/clipboard"
+        }
+      ],
+      "UserTitleEnabled": false,
+      "Controllers": [
+        "Keypad"
+      ]
+    },
+    {
+      "UUID": "com.thejasonhowell.codex-control.reasoning",
+      "Name": "Codex Reasoning",
+      "Tooltip": "Adjust reasoning effort for a focused plugin agent or the active Codex desktop task.",
+      "Icon": "imgs/actions/reasoning",
+      "States": [
+        {
+          "Image": "imgs/keys/reasoning"
+        }
+      ],
+      "UserTitleEnabled": false,
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$A1",
+        "TriggerDescription": {
+          "Push": "Cycle reasoning effort",
+          "Rotate": "Adjust reasoning effort",
+          "Touch": "Show reasoning effort",
+          "LongTouch": "Reset reasoning to medium"
+        }
+      }
+    },
+    {
+      "UUID": "com.thejasonhowell.codex-control.open",
+      "Name": "Open Codex",
+      "Tooltip": "Bring the Codex desktop app to the front.",
+      "Icon": "imgs/actions/open",
+      "States": [
+        {
+          "Image": "imgs/keys/open"
+        }
+      ],
+      "UserTitleEnabled": false,
+      "Controllers": [
+        "Keypad"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "codex-control-streamdeck-plugin",
+  "version": "0.2.4",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "rollup -c",
+    "validate": "streamdeck validate com.thejasonhowell.codex-control.sdPlugin",
+    "package": "npm run build && streamdeck pack --force com.thejasonhowell.codex-control.sdPlugin"
+  },
+  "dependencies": {
+    "@elgato/streamdeck": "latest"
+  },
+  "devDependencies": {
+    "@elgato/cli": "latest",
+    "@rollup/plugin-commonjs": "latest",
+    "@rollup/plugin-node-resolve": "latest",
+    "@rollup/plugin-typescript": "latest",
+    "@types/node": "^26.1.1",
+    "rollup": "latest",
+    "typescript": "^5.9.3"
+  }
+}

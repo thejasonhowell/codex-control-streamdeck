@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Codex Agent</title>
+    <style>
+      body { color: #e7e7e7; font: 13px -apple-system, BlinkMacSystemFont, sans-serif; margin: 14px; }
+      label { display: block; font-weight: 600; margin: 13px 0 5px; }
+      input, textarea, select { box-sizing: border-box; background: #242424; border: 1px solid #555; border-radius: 4px; color: #fff; font: inherit; padding: 7px; width: 100%; }
+      textarea { min-height: 115px; resize: vertical; }
+      .help { color: #bdbdbd; font-size: 12px; line-height: 1.4; margin: 5px 0 0; }
+      .warning { border-left: 3px solid #00aaff; color: #cfeeff; line-height: 1.45; margin-top: 18px; padding-left: 9px; }
+      .inline { align-items: center; display: flex; gap: 8px; margin-top: 14px; }
+      .inline input { width: auto; }
+    </style>
+  </head>
+  <body>
+    <label for="name">Agent key name</label>
+    <input id="name" data-setting="name" placeholder="BUILD" type="text" />
+    <p class="help">A short label shown above the live agent state.</p>
+
+    <label for="workingDirectory">Working folder</label>
+    <input id="workingDirectory" data-setting="workingDirectory" placeholder="/Users/you/Code/project" type="text" />
+    <p class="help">The folder Codex can inspect or work in.</p>
+
+    <label for="prompt">Prompt</label>
+    <textarea id="prompt" data-setting="prompt" placeholder="Explain the current test failure and suggest the smallest fix."></textarea>
+
+    <label for="sandbox">Access mode</label>
+    <select id="sandbox" data-setting="sandbox">
+      <option value="read-only">Read only — safest default</option>
+      <option value="workspace-write">Workspace write — Codex may edit this folder</option>
+    </select>
+
+    <label for="reasoningEffort">Reasoning effort</label>
+    <select id="reasoningEffort" data-setting="reasoningEffort">
+      <option value="low">Low</option>
+      <option selected value="medium">Medium</option>
+      <option value="high">High</option>
+      <option value="xhigh">Extra high — deepest</option>
+      <option value="ultra">Ultra — maximum</option>
+    </select>
+
+    <div class="inline">
+      <input checked data-setting="continueThread" id="continueThread" type="checkbox" />
+      <label for="continueThread">Continue this key’s saved Codex task</label>
+    </div>
+
+    <div class="inline">
+      <input checked data-setting="copyToClipboard" id="copyToClipboard" type="checkbox" />
+      <label for="copyToClipboard">Copy the full response to clipboard</label>
+    </div>
+
+    <label for="codexPath">Codex CLI path</label>
+    <input data-setting="codexPath" id="codexPath" placeholder="Auto-detect installed Codex" type="text" />
+    <p class="help">Leave blank to prefer the Codex binary bundled with ChatGPT, then fall back to Homebrew.</p>
+
+    <p class="warning">This key owns a persistent local Codex task. Its color and label show live thinking, tool use, approval, completion, and error state. Add Approve, Reject, Stop, New Task, and Reasoning controls nearby.</p>
+    <script src="common.js"></script>
+  </body>
+</html>
