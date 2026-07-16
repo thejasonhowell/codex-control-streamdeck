@@ -115,3 +115,11 @@ requirements.txt                               Python dependency declaration
 - Child processes use argument arrays with `shell: false`.
 
 Codex App Server is currently an experimental Codex interface, so updating the ChatGPT app or Codex CLI may occasionally require a corresponding plugin update.
+
+## License
+
+Codex Control for Stream Deck is licensed under the [GNU General Public License v3.0](LICENSE).
+
+## Disclaimer
+
+This project was created with [OpenAI Codex](https://openai.com/codex/).
